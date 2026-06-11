@@ -1,22 +1,83 @@
-import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from "./constants"
+import {
+  SITE_NAME,
+  SITE_URL,
+  SITE_PHONE,
+  SITE_ADDRESS,
+  SITE_GEO,
+  SERVICE_AREAS,
+} from "./constants"
 
 export function sanitizeJsonLd(obj: unknown): string {
   return JSON.stringify(obj).replace(/</g, "\\u003c")
 }
 
-export function organizationJsonLd() {
+export function localBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "Store",
     name: SITE_NAME,
-    url: SITE_URL,
-    description: SITE_DESCRIPTION,
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "(555) 123-4567",
-      contactType: "customer service",
+    image: `${SITE_URL}/logo.png`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: SITE_ADDRESS.street,
+      addressLocality: SITE_ADDRESS.city,
+      addressRegion: SITE_ADDRESS.state,
+      postalCode: SITE_ADDRESS.zip,
+      addressCountry: "CA",
     },
-    sameAs: ["#", "#", "#"],
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: SITE_GEO.latitude,
+      longitude: SITE_GEO.longitude,
+    },
+    telephone: SITE_PHONE,
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:30",
+        closes: "18:30",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: "Saturday",
+        opens: "09:30",
+        closes: "17:00",
+      },
+    ],
+    areaServed: SERVICE_AREAS.map((city) => ({
+      "@type": "City",
+      name: city,
+    })),
+    priceRange: "$$",
+  }
+}
+
+export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  }
+}
+
+export function faqPageJsonLd(questions: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: questions.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: q.answer,
+      },
+    })),
   }
 }
 
@@ -26,6 +87,5 @@ export function websiteJsonLd() {
     "@type": "WebSite",
     name: SITE_NAME,
     url: SITE_URL,
-    description: SITE_DESCRIPTION,
   }
 }

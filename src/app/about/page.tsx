@@ -1,38 +1,20 @@
 import type { Metadata } from "next"
-import { SITE_NAME, SITE_PHONE, SITE_EMAIL, SITE_ADDRESS } from "@/lib/constants"
-import { sanitizeJsonLd } from "@/lib/jsonLd"
+import { SITE_NAME, SITE_ADDRESS, SITE_PHONE, SITE_EMAIL, SERVICE_AREAS } from "@/lib/constants"
 
 export const metadata: Metadata = {
-  title: "About Us",
-  description: `Learn about ${SITE_NAME} — your trusted source for quality tires, expert installation, and outstanding customer service.`,
+  title: "About Roadwinn Tires | Brampton, ON",
+  description:
+    "Learn about Roadwinn Tires Inc., a wholesale tire distributor in Brampton, ON serving Mississauga, Toronto, and the GTA.",
 }
 
 export default function AboutPage() {
-  const jsonLd = sanitizeJsonLd({
-    "@context": "https://schema.org",
-    "@type": "AutoPartsStore",
-    name: SITE_NAME,
-    image: `https://${SITE_NAME.toLowerCase()}.com/logo.png`,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: SITE_ADDRESS.street,
-      addressLocality: SITE_ADDRESS.city,
-      addressRegion: SITE_ADDRESS.state,
-      postalCode: SITE_ADDRESS.zip,
-    },
-    telephone: SITE_PHONE,
-    email: SITE_EMAIL,
-  })
-
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-
-      <section className="bg-gradient-to-r from-primary to-primary-dark text-white py-16">
+      <section className="bg-[#1A1A1A] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl font-bold">About {SITE_NAME}</h1>
-          <p className="mt-3 text-lg text-white/80 max-w-2xl mx-auto">
-            Your trusted partner for quality tires and exceptional service.
+          <h1 className="text-4xl font-bold font-heading uppercase">About {SITE_NAME}</h1>
+          <p className="mt-3 text-lg text-gray-300 max-w-2xl mx-auto">
+            Wholesale tire distributor serving dealers across {SERVICE_AREAS.join(", ")}.
           </p>
         </div>
       </section>
@@ -41,63 +23,48 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold text-neutral-900 mb-6">Our Story</h2>
-              <div className="space-y-4 text-neutral-600 leading-relaxed">
+              <h2 className="text-3xl font-bold text-[#1A1A1A] mb-6 font-heading uppercase">Our Story</h2>
+              <div className="space-y-4 text-gray-500 leading-relaxed">
                 <p>
-                  Founded with a passion for automotive excellence, {SITE_NAME} has grown from a small local shop into a trusted
-                  destination for tire buyers nationwide. We believe that finding the right tires shouldn&apos;t be complicated or
-                  overpriced.
+                  Roadwinn Tires Inc. is a trusted wholesale tire distributor based in Brampton, Ontario, serving
+                  independent tire dealers and auto shops across Mississauga, Toronto, and the Greater Toronto Area.
                 </p>
                 <p>
-                  Our team brings decades of combined experience in the tire industry. We&apos;ve worked with every major brand,
-                  installed tires on every type of vehicle, and understand what it takes to keep you safe on the road.
+                  We carry a comprehensive inventory of premium brands including Michelin, Goodyear, Hankook, and Kumho,
+                  as well as value brands Centara, Haida, and Tourador. Our goal is to provide dealers with the right
+                  tires at the right prices, with fast GTA delivery.
                 </p>
                 <p>
-                  We partner with leading manufacturers to offer you the widest selection at the best prices. Whether you need
-                  all-season touring tires for your family sedan or high-performance rubber for your sports car, we&apos;ve got
-                  you covered.
+                  Located at 2084 Steeles Ave E Unit-2 in Brampton, our warehouse stocks a deep selection of all-season,
+                  winter, performance, and light truck tires to meet the needs of dealers and their customers.
                 </p>
               </div>
             </div>
-            <div className="bg-neutral-50 rounded-xl p-8 border border-neutral-200">
-              <h3 className="text-xl font-bold text-neutral-900 mb-4">Our Mission</h3>
-              <p className="text-neutral-600 leading-relaxed mb-6">
-                To make tire buying simple, transparent, and affordable. We&apos;re committed to helping every customer find the
-                perfect tires for their needs, budget, and driving style.
-              </p>
-              <h3 className="text-xl font-bold text-neutral-900 mb-4">Our Values</h3>
-              <ul className="space-y-3">
-                {[
-                  "Integrity in every recommendation",
-                  "Competitive pricing, always",
-                  "Expert knowledge and guidance",
-                  "Customer satisfaction guaranteed",
-                ].map((value) => (
-                  <li key={value} className="flex items-start gap-2 text-neutral-600">
-                    <svg className="w-5 h-5 text-primary mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    {value}
-                  </li>
-                ))}
-              </ul>
+            <div className="bg-[#F5F5F5] rounded-md border border-gray-200 aspect-[4/3] flex items-center justify-center">
+              {/* Warehouse/team photo placeholder */}
+              <div className="text-center p-8">
+                <svg className="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+                <p className="text-sm text-gray-400">[Warehouse / team photo placeholder]</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-neutral-50">
+      <section className="py-16 bg-[#F5F5F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-neutral-900 mb-8">Why Shop With Us?</h2>
+          <h2 className="text-3xl font-bold text-[#1A1A1A] mb-8 font-heading uppercase">Our Values</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { title: "Best Price Guarantee", description: "If you find a lower price on an identical tire, we'll match it." },
-              { title: "Expert Support", description: "Our team is here to answer your questions and help you choose." },
-              { title: "Fast & Free Shipping", description: "Free shipping on orders over $200. Most orders ship within 24 hours." },
+              { title: "Inventory Depth", desc: "We stock the brands and sizes our dealers need, from premium Michelin to value-priced Centara." },
+              { title: "GTA Service", desc: "Located in Brampton, we deliver fast to Mississauga, Toronto, and across the Greater Toronto Area." },
+              { title: "Dealer-First", desc: "Our wholesale model puts dealers first with competitive pricing and dedicated account support." },
             ].map((item) => (
-              <div key={item.title} className="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
-                <h3 className="text-lg font-semibold text-neutral-900 mb-2">{item.title}</h3>
-                <p className="text-sm text-neutral-600">{item.description}</p>
+              <div key={item.title} className="bg-white rounded-md p-6 border border-gray-200 shadow-sm">
+                <h3 className="text-lg font-bold font-heading uppercase text-[#1A1A1A] mb-2">{item.title}</h3>
+                <p className="text-sm text-gray-500">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -106,13 +73,21 @@ export default function AboutPage() {
 
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-neutral-900 mb-4">Visit Our Store</h2>
-          <p className="text-neutral-600 mb-2">{SITE_ADDRESS.street}</p>
-          <p className="text-neutral-600 mb-2">
+          <h2 className="text-2xl font-bold text-[#1A1A1A] mb-4 font-heading uppercase">Visit Our Warehouse</h2>
+          <p className="text-gray-500">{SITE_ADDRESS.street}</p>
+          <p className="text-gray-500">
             {SITE_ADDRESS.city}, {SITE_ADDRESS.state} {SITE_ADDRESS.zip}
           </p>
-          <p className="text-neutral-600 mb-1">{SITE_PHONE}</p>
-          <p className="text-neutral-600">{SITE_EMAIL}</p>
+          <p className="mt-1">
+            <a href={`tel:${SITE_PHONE}`} className="text-[#1A1A1A] font-semibold hover:text-[#FFC107] transition-colors">
+              {SITE_PHONE}
+            </a>
+          </p>
+          <p>
+            <a href={`mailto:${SITE_EMAIL}`} className="text-[#1A1A1A] font-semibold hover:text-[#FFC107] transition-colors">
+              {SITE_EMAIL}
+            </a>
+          </p>
         </div>
       </section>
     </>

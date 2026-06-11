@@ -6,68 +6,52 @@ export interface Rebate {
   amount: string
   expiry: string
   details: string
-  image?: string
+  link: string
 }
 
 export const rebates: Rebate[] = [
   {
-    id: "michelin-summer-2026",
-    title: "Michelin Summer Savings",
-    description: "Get up to $100 back on a set of 4 Michelin tires.",
-    brand: "Michelin",
-    amount: "Up to $100",
-    expiry: "August 31, 2026",
-    details:
-      "Purchase any set of 4 eligible Michelin passenger or light truck tires and receive a prepaid Mastercard rebate of up to $100. Offer valid at participating dealers.",
-  },
-  {
-    id: "bridgestone-spring-2026",
-    title: "Bridgestone Spring Drive",
-    description: "Save up to $80 on select Bridgestone tires.",
-    brand: "Bridgestone",
-    amount: "Up to $80",
-    expiry: "July 15, 2026",
-    details:
-      "Get a prepaid card rebate of up to $80 when you buy 4 eligible Bridgestone tires. Valid on Turanza, Potenza, and Dueler series tires.",
-  },
-  {
-    id: "goodyear-promo-2026",
-    title: "Goodyear Assurance Offer",
-    description: "Receive a $60 rebate on select Goodyear tires.",
+    id: "goodyear-80",
+    title: "Goodyear $80 Rebate",
+    description: "Save $80 on select Goodyear tires.",
     brand: "Goodyear",
-    amount: "$60",
-    expiry: "September 30, 2026",
+    amount: "$80",
+    expiry: "[Expiry date placeholder]",
     details:
-      "Buy 4 eligible Goodyear Assurance or Wrangler tires and receive a $60 prepaid card rebate. Limit one per household.",
+      "Purchase a set of 4 eligible Goodyear tires and receive an $80 prepaid card rebate. Valid on select passenger and light truck tires. See dealer for details.",
+    link: "https://www.goodyear.com/rebates",
   },
   {
-    id: "continental-all-season-2026",
-    title: "Continental All-Season Rebate",
-    description: "Save $70 on a set of Continental tires.",
-    brand: "Continental",
-    amount: "$70",
-    expiry: "October 15, 2026",
-    details:
-      "Purchase 4 eligible Continental tires including TrueContact, ExtremeContact, or PureContact series and receive a $70 prepaid card rebate.",
-  },
-  {
-    id: "pirelli-performance-2026",
-    title: "Pirelli Performance Rebate",
-    description: "Get $50 back on select Pirelli tires.",
-    brand: "Pirelli",
-    amount: "$50",
-    expiry: "August 1, 2026",
-    details:
-      "Buy 4 eligible Pirelli Cinturato or Scorpion tires and receive a $50 prepaid card rebate. Offer available while supplies last.",
-  },
-  {
-    id: "hankook-value-2026",
-    title: "Hankook Value Rebate",
-    description: "Save $40 when you buy 4 Hankook tires.",
+    id: "hankook-100",
+    title: "Hankook $100 Rebate",
+    description: "Save $100 on select Hankook tires.",
     brand: "Hankook",
-    amount: "$40",
-    expiry: "November 30, 2026",
+    amount: "$100",
+    expiry: "[Expiry date placeholder]",
     details:
-      "Receive a $40 prepaid card rebate when purchasing 4 eligible Hankook Kinergy or Ventus tires. A great value on quality tires.",
+      "Receive a $100 prepaid card rebate when you buy 4 eligible Hankook tires. Offer valid on select passenger and performance models.",
+    link: "https://www.hankooktire.com/rebates",
+  },
+  {
+    id: "kumho-60",
+    title: "Kumho $60 Rebate",
+    description: "Save $60 on select Kumho tires.",
+    brand: "Kumho",
+    amount: "$60",
+    expiry: "[Expiry date placeholder]",
+    details:
+      "Get a $60 prepaid card rebate on a set of 4 eligible Kumho tires. Valid at participating dealers across the GTA.",
+    link: "https://www.kumhotire.com/rebates",
+  },
+  {
+    id: "michelin-100",
+    title: "Michelin $100 Rebate",
+    description: "Save up to $100 on select Michelin tires.",
+    brand: "Michelin",
+    amount: "$100",
+    expiry: "[Expiry date placeholder]",
+    details:
+      "Purchase 4 eligible Michelin tires and receive up to $100 back via prepaid card. Offer applies to select passenger and light truck tires.",
+    link: "https://www.michelin.com/rebates",
   },
 ]

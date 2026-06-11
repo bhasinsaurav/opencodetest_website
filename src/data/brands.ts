@@ -1,89 +1,75 @@
 export interface Brand {
   slug: string
   name: string
+  tagline: string
   description: string
-  longDescription: string
-  logo: string
-  website: string
-  featured?: boolean
+  tier: "premium" | "value"
+  categories: string[]
 }
 
 export const brands: Brand[] = [
   {
     slug: "michelin",
     name: "Michelin",
-    description: "Premium tires known for safety, longevity, and performance.",
-    longDescription:
-      "Michelin has been a leader in tire technology for over a century, consistently delivering innovative products that prioritize safety, fuel efficiency, and longevity. Their tires are engineered with advanced tread compounds and patterns to provide exceptional grip in all weather conditions.",
-    logo: "/brands/michelin.svg",
-    website: "https://www.michelin.com",
-    featured: true,
-  },
-  {
-    slug: "bridgestone",
-    name: "Bridgestone",
-    description: "Innovative tires delivering superior performance and reliability.",
-    longDescription:
-      "Bridgestone is the world's largest tire manufacturer, known for cutting-edge technology and a commitment to quality. Their tires offer outstanding handling, braking, and durability across a wide range of vehicles and driving conditions.",
-    logo: "/brands/bridgestone.svg",
-    website: "https://www.bridgestone.com",
-    featured: true,
+    tagline: "Premium performance and longevity",
+    description:
+      "Michelin tires are engineered with advanced tread compounds and patterns to provide exceptional grip, safety, and long tread life. A top choice for drivers who demand the best.",
+    tier: "premium",
+    categories: ["all-season", "winter", "performance", "light-truck"],
   },
   {
     slug: "goodyear",
     name: "Goodyear",
-    description: "Trusted tires engineered for confidence on every journey.",
-    longDescription:
-      "Goodyear has been a household name in tires for over 120 years, renowned for their innovation and reliability. From all-season touring tires to high-performance summer tires, Goodyear offers a comprehensive lineup backed by extensive research and development.",
-    logo: "/brands/goodyear.svg",
-    website: "https://www.goodyear.com",
-    featured: true,
-  },
-  {
-    slug: "continental",
-    name: "Continental",
-    description: "German-engineered tires with precision handling and safety.",
-    longDescription:
-      "Continental combines German engineering with advanced tire technology to deliver superior performance, safety, and comfort. Their tires feature innovative noise-reduction technologies and exceptional wet-braking capabilities.",
-    logo: "/brands/continental.svg",
-    website: "https://www.continental.com",
-    featured: true,
-  },
-  {
-    slug: "pirelli",
-    name: "Pirelli",
-    description: "High-performance tires for the discerning driver.",
-    longDescription:
-      "Pirelli is synonymous with high-performance tires, serving as the exclusive tire supplier for numerous premium automotive brands. Their tires are designed for those who demand the best in handling, speed, and style.",
-    logo: "/brands/pirelli.svg",
-    website: "https://www.pirelli.com",
-  },
-  {
-    slug: "toyo",
-    name: "Toyo Tires",
-    description: "Performance and off-road tires built for adventure.",
-    longDescription:
-      "Toyo Tires is renowned for their high-performance and off-road tire offerings. Combining advanced Japanese engineering with rigorous testing, Toyo delivers tires that excel in both everyday driving and extreme conditions.",
-    logo: "/brands/toyo.svg",
-    website: "https://www.toyotires.com",
+    tagline: "Trusted innovation since 1898",
+    description:
+      "Goodyear delivers reliable, innovative tires across every category. From all-season touring to rugged off-road, Goodyear's lineup is backed by over a century of tire engineering expertise.",
+    tier: "premium",
+    categories: ["all-season", "winter", "performance", "light-truck"],
   },
   {
     slug: "hankook",
     name: "Hankook",
-    description: "Value-driven tires with impressive quality and performance.",
-    longDescription:
-      "Hankook has quickly risen to become one of the world's leading tire manufacturers, offering an excellent balance of performance, quality, and value. Their tires feature innovative silica compounds and advanced tread designs.",
-    logo: "/brands/hankook.svg",
-    website: "https://www.hankooktire.com",
+    tagline: "Quality and value you can count on",
+    description:
+      "Hankook has grown into one of the world's leading tire manufacturers by offering an excellent balance of performance, quality, and value across its full product range.",
+    tier: "premium",
+    categories: ["all-season", "winter", "performance", "light-truck"],
   },
   {
-    slug: "falken",
-    name: "Falken",
-    description: "Adventure-ready tires for trucks, SUVs, and performance cars.",
-    longDescription:
-      "Falken Tires has built a reputation for producing rugged, reliable tires for trucks, SUVs, and performance vehicles. Their innovative technologies deliver exceptional traction in both on-road and off-road conditions.",
-    logo: "/brands/falken.svg",
-    website: "https://www.falkentire.com",
+    slug: "kumho",
+    name: "Kumho",
+    tagline: "Reliable performance at a great price",
+    description:
+      "Kumho tires deliver dependable performance and handling for everyday driving. Known for solid value without compromising on safety or quality.",
+    tier: "premium",
+    categories: ["all-season", "winter", "performance", "light-truck"],
+  },
+  {
+    slug: "centara",
+    name: "Centara",
+    tagline: "Smart value for budget-conscious buyers",
+    description:
+      "Centara tires offer dependable quality at an entry-level price point. Ideal for drivers seeking safe, reliable tires without the premium price tag.",
+    tier: "value",
+    categories: ["all-season", "winter"],
+  },
+  {
+    slug: "haida",
+    name: "Haida",
+    tagline: "Affordable tires, solid performance",
+    description:
+      "Haida provides cost-effective tire solutions for budget-minded drivers and fleets. Solid all-season and winter options at competitive wholesale pricing.",
+    tier: "value",
+    categories: ["all-season", "winter"],
+  },
+  {
+    slug: "tourador",
+    name: "Tourador",
+    tagline: "Exceptional value for everyday driving",
+    description:
+      "Tourador tires deliver reliable everyday performance at an outstanding price point. A popular choice among value-conscious dealers and their customers.",
+    tier: "value",
+    categories: ["all-season", "winter"],
   },
 ]
 
@@ -91,6 +77,17 @@ export function getBrandBySlug(slug: string): Brand | undefined {
   return brands.find((b) => b.slug === slug)
 }
 
-export function getFeaturedBrands(): Brand[] {
-  return brands.filter((b) => b.featured)
+export function getPremiumBrands(): Brand[] {
+  return brands.filter((b) => b.tier === "premium")
+}
+
+export function getValueBrands(): Brand[] {
+  return brands.filter((b) => b.tier === "value")
+}
+
+export const categoryLabels: Record<string, string> = {
+  "all-season": "All-Season",
+  winter: "Winter",
+  performance: "Performance",
+  "light-truck": "Light Truck",
 }
